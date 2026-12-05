@@ -42,11 +42,22 @@ To reverse this migration in a disposable development database:
 
 ## Tests
 
+### Offline, database-free check (single command)
+
+```bash
+.venv/bin/python scripts/offline_check.py
+```
+
+It imports the SQLAlchemy models and reads the Alembic migration, then asserts the two tables, the seven `BigInteger` money columns, the partial unique index predicate, both `BEFORE UPDATE` locked-row triggers, and the status/role/kind/period checks. It needs no database and no network.
+
+### PostgreSQL 16 integration tests
+
 The integration tests migrate only a dedicated database named `clawhunt_2287_test`; the fixture refuses other database names and does not drop a schema. It truncates only the two task tables before each database test.
 
 ```bash
 export TEST_DATABASE_URL='postgresql+psycopg://<role>@<host>:<port>/clawhunt_2287_test'
-.venv/bin/python -m pytest tests/ -q
+scripts/verify.sh            # offline check + PostgreSQL tests
+# or: .venv/bin/python -m pytest tests/ -q
 ```
 
 The suite covers:
@@ -54,7 +65,7 @@ The suite covers:
 | Acceptance criterion | Evidence |
 |---|---|
 | Duplicate non-voided accrual insert fails and insertion succeeds after voiding | `tests/test_ac1_unique_active_calc_record.py` |
-| All monetary columns are `BIGINT` | `tests/test_ac2_money_columns_bigint.py`, `tests/test_models.py`; PostgreSQL catalog output is in `schema-proof.txt`, with a visual rendering in `schema-proof.svg` |
+| All monetary columns are `BIGINT` | `tests/test_ac2_money_columns_bigint.py`, `tests/test_models.py`; PostgreSQL catalog output is in `schema-proof.txt`, with a table screenshot in `schema-proof.png` (vector source: `schema-proof.svg`) |
 | Updating a locked record is rejected | `tests/test_ac3_locked_update_trigger.py` (covers both tables) |
 
-Without `TEST_DATABASE_URL`, PostgreSQL integration tests are skipped; the model metadata checks still run. A skipped test is not evidence of database execution.
+Without `TEST_DATABASE_URL`, the offline schema check still runs; PostgreSQL integration tests are skipped. A skipped integration test is not evidence of database execution.
