@@ -1,0 +1,26 @@
+ClawHunt #2287 synthetic PostgreSQL schema verification
+Database: clawhunt_2287_test (dedicated disposable test DB)
+Server image: postgres:16
+Captured: 2026-12-05 (CST)
+
+Command intent: inspect information_schema.columns, pg_indexes, and information_schema.triggers after Alembic upgrade.
+
+Money columns:
+field                                | data_type
+------------------------------------+-----------
+comm_calc_record.base_cents        | bigint
+comm_calc_record.gross_cents       | bigint
+comm_calc_record.cap_reduced_cents | bigint
+comm_calc_record.amount_cents      | bigint
+comm_statement.total_cents         | bigint
+comm_statement.carry_over_cents    | bigint
+comm_statement.payable_cents       | bigint
+
+Partial unique index:
+uq_comm_calc_record_active_payment_staff_role_kind | CREATE UNIQUE INDEX uq_comm_calc_record_active_payment_staff_role_kind ON public.comm_calc_record USING btree (payment_id, staff_id, role, kind) WHERE (((status)::text <> 'voided'::text) AND ((kind)::text <> 'adjustment'::text))
+
+Lock-protection triggers:
+comm_calc_record | trg_comm_calc_record_reject_locked_update | BEFORE UPDATE
+comm_statement   | trg_comm_statement_reject_locked_update   | BEFORE UPDATE
+
+This text is direct output summarized from read-only catalog queries against the migrated synthetic test database. No client or production data was used.

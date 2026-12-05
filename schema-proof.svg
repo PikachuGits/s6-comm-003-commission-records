@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1180" viewBox="0 0 1660 1180" role="img" aria-labelledby="title desc">
+  <title id="title">PostgreSQL 16 schema verification for ClawHunt 2287</title>
+  <desc id="desc">Visual rendering of the table catalog output from the synthetic PostgreSQL 16 test database. All seven monetary columns are BIGINT. Includes both table columns, the partial unique index, and locked-row update triggers.</desc>
+  <rect width="1660" height="1180" fill="#f4f7fb"/>
+  <rect x="0" y="0" width="1660" height="94" fill="#14243a"/>
+  <text x="42" y="39" fill="#ffffff" font-family="Arial, sans-serif" font-size="25" font-weight="700">PostgreSQL 16 · #2287 schema verification</text>
+  <text x="42" y="68" fill="#c8d5e5" font-family="Arial, sans-serif" font-size="15">Catalog output rendered from the dedicated synthetic test database · 2026-12-05 CST</text>
+  <rect x="1370" y="28" width="248" height="38" rx="19" fill="#1e7a56"/>
+  <text x="1494" y="53" fill="#ffffff" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700">7 MONEY COLUMNS · BIGINT</text>
+
+  <rect x="34" y="116" width="790" height="908" rx="12" fill="#ffffff" stroke="#d8e1ec"/>
+  <text x="58" y="153" fill="#172b45" font-family="Arial, sans-serif" font-size="21" font-weight="700">comm_calc_record</text>
+  <text x="58" y="177" fill="#6a7d93" font-family="Arial, sans-serif" font-size="13">28 catalog columns · UUID / JSONB / BIGINT / audit fields</text>
+  <text x="58" y="209" fill="#667991" font-family="Menlo, monospace" font-size="13" font-weight="700">COLUMN</text>
+  <text x="747" y="209" fill="#667991" text-anchor="end" font-family="Menlo, monospace" font-size="13" font-weight="700">POSTGRESQL TYPE</text>
+  <line x1="58" y1="219" x2="800" y2="219" stroke="#dce5ef"/>
+
+  <g font-family="Menlo, monospace" font-size="13">
+    <rect x="48" y="224" width="762" height="25" fill="#f5f8fc"/><text x="58" y="242" fill="#253951">id</text><text x="747" y="242" fill="#50647b" text-anchor="end">uuid · PK</text>
+    <text x="58" y="269" fill="#253951">org_id</text><text x="747" y="269" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="276" width="762" height="25" fill="#f5f8fc"/><text x="58" y="294" fill="#253951">site_id</text><text x="747" y="294" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="58" y="321" fill="#253951">payment_id</text><text x="747" y="321" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="328" width="762" height="25" fill="#f5f8fc"/><text x="58" y="346" fill="#253951">contract_id</text><text x="747" y="346" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="58" y="373" fill="#253951">deal_id</text><text x="747" y="373" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="380" width="762" height="25" fill="#f5f8fc"/><text x="58" y="398" fill="#253951">staff_id</text><text x="747" y="398" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="58" y="425" fill="#253951">role</text><text x="747" y="425" fill="#50647b" text-anchor="end">varchar(16)</text>
+    <rect x="48" y="432" width="762" height="25" fill="#f5f8fc"/><text x="58" y="450" fill="#253951">kind</text><text x="747" y="450" fill="#50647b" text-anchor="end">varchar(16)</text>
+    <text x="58" y="477" fill="#253951">version_id</text><text x="747" y="477" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="484" width="762" height="25" fill="#f5f8fc"/><text x="58" y="502" fill="#253951">rule_item_id</text><text x="747" y="502" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="509" width="762" height="25" fill="#e8f6ef"/><text x="58" y="527" fill="#17603f" font-weight="700">base_cents</text><text x="747" y="527" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="48" y="534" width="762" height="25" fill="#f5f8fc"/><text x="58" y="552" fill="#253951">gross_cents</text><text x="747" y="552" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="48" y="559" width="762" height="25" fill="#e8f6ef"/><text x="58" y="577" fill="#17603f" font-weight="700">cap_reduced_cents</text><text x="747" y="577" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="48" y="584" width="762" height="25" fill="#f5f8fc"/><text x="58" y="602" fill="#253951">split_bp</text><text x="747" y="602" fill="#50647b" text-anchor="end">integer</text>
+    <rect x="48" y="609" width="762" height="25" fill="#e8f6ef"/><text x="58" y="627" fill="#17603f" font-weight="700">amount_cents</text><text x="747" y="627" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="48" y="634" width="762" height="25" fill="#f5f8fc"/><text x="58" y="652" fill="#253951">trace</text><text x="747" y="652" fill="#50647b" text-anchor="end">jsonb</text>
+    <text x="58" y="679" fill="#253951">input_hash</text><text x="747" y="679" fill="#50647b" text-anchor="end">varchar(64)</text>
+    <rect x="48" y="686" width="762" height="25" fill="#f5f8fc"/><text x="58" y="704" fill="#253951">engine_version</text><text x="747" y="704" fill="#50647b" text-anchor="end">varchar(64)</text>
+    <text x="58" y="731" fill="#253951">period</text><text x="747" y="731" fill="#50647b" text-anchor="end">varchar(7)</text>
+    <rect x="48" y="738" width="762" height="25" fill="#f5f8fc"/><text x="58" y="756" fill="#253951">status</text><text x="747" y="756" fill="#50647b" text-anchor="end">varchar(16)</text>
+    <text x="58" y="783" fill="#253951">voided_reason</text><text x="747" y="783" fill="#50647b" text-anchor="end">text</text>
+    <rect x="48" y="790" width="762" height="25" fill="#f5f8fc"/><text x="58" y="808" fill="#253951">supersedes_id</text><text x="747" y="808" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="58" y="835" fill="#253951">source_event_id</text><text x="747" y="835" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="842" width="762" height="25" fill="#f5f8fc"/><text x="58" y="860" fill="#253951">created_at</text><text x="747" y="860" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+    <text x="58" y="887" fill="#253951">created_by</text><text x="747" y="887" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="48" y="894" width="762" height="25" fill="#f5f8fc"/><text x="58" y="912" fill="#253951">updated_at</text><text x="747" y="912" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+    <text x="58" y="939" fill="#253951">deleted_at</text><text x="747" y="939" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+  </g>
+  <rect x="58" y="969" width="742" height="34" rx="6" fill="#eef4fa"/>
+  <text x="70" y="991" fill="#39516d" font-family="Arial, sans-serif" font-size="12">Partial UNIQUE index · status &lt;&gt; 'voided' AND kind &lt;&gt; 'adjustment'</text>
+
+  <rect x="842" y="116" width="784" height="908" rx="12" fill="#ffffff" stroke="#d8e1ec"/>
+  <text x="866" y="153" fill="#172b45" font-family="Arial, sans-serif" font-size="21" font-weight="700">comm_statement</text>
+  <text x="866" y="177" fill="#6a7d93" font-family="Arial, sans-serif" font-size="13">19 catalog columns · monetary values stored as BIGINT integer cents</text>
+  <text x="866" y="209" fill="#667991" font-family="Menlo, monospace" font-size="13" font-weight="700">COLUMN</text>
+  <text x="1549" y="209" fill="#667991" text-anchor="end" font-family="Menlo, monospace" font-size="13" font-weight="700">POSTGRESQL TYPE</text>
+  <line x1="866" y1="219" x2="1602" y2="219" stroke="#dce5ef"/>
+  <g font-family="Menlo, monospace" font-size="13">
+    <rect x="856" y="224" width="758" height="25" fill="#f5f8fc"/><text x="866" y="242" fill="#253951">id</text><text x="1549" y="242" fill="#50647b" text-anchor="end">uuid · PK</text>
+    <text x="866" y="269" fill="#253951">org_id</text><text x="1549" y="269" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="856" y="276" width="758" height="25" fill="#f5f8fc"/><text x="866" y="294" fill="#253951">site_id</text><text x="1549" y="294" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="866" y="321" fill="#253951">staff_id</text><text x="1549" y="321" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="856" y="328" width="758" height="25" fill="#f5f8fc"/><text x="866" y="346" fill="#253951">period</text><text x="1549" y="346" fill="#50647b" text-anchor="end">varchar(7)</text>
+    <rect x="856" y="353" width="758" height="25" fill="#e8f6ef"/><text x="866" y="371" fill="#17603f" font-weight="700">total_cents</text><text x="1549" y="371" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="856" y="378" width="758" height="25" fill="#f5f8fc"/><text x="866" y="396" fill="#17603f" font-weight="700">carry_over_cents</text><text x="1549" y="396" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="856" y="403" width="758" height="25" fill="#e8f6ef"/><text x="866" y="421" fill="#17603f" font-weight="700">payable_cents</text><text x="1549" y="421" fill="#17603f" font-weight="700" text-anchor="end">bigint</text>
+    <rect x="856" y="428" width="758" height="25" fill="#f5f8fc"/><text x="866" y="446" fill="#253951">record_count</text><text x="1549" y="446" fill="#50647b" text-anchor="end">integer</text>
+    <text x="866" y="471" fill="#253951">status</text><text x="1549" y="471" fill="#50647b" text-anchor="end">varchar(16)</text>
+    <rect x="856" y="478" width="758" height="25" fill="#f5f8fc"/><text x="866" y="496" fill="#253951">dispute_note</text><text x="1549" y="496" fill="#50647b" text-anchor="end">text</text>
+    <text x="866" y="521" fill="#253951">auto_confirmed</text><text x="1549" y="521" fill="#50647b" text-anchor="end">boolean</text>
+    <rect x="856" y="528" width="758" height="25" fill="#f5f8fc"/><text x="866" y="546" fill="#253951">confirmed_at</text><text x="1549" y="546" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+    <text x="866" y="571" fill="#253951">approved_by</text><text x="1549" y="571" fill="#50647b" text-anchor="end">uuid</text>
+    <rect x="856" y="578" width="758" height="25" fill="#f5f8fc"/><text x="866" y="596" fill="#253951">locked_by</text><text x="1549" y="596" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="866" y="621" fill="#253951">created_at</text><text x="1549" y="621" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+    <rect x="856" y="628" width="758" height="25" fill="#f5f8fc"/><text x="866" y="646" fill="#253951">created_by</text><text x="1549" y="646" fill="#50647b" text-anchor="end">uuid</text>
+    <text x="866" y="671" fill="#253951">updated_at</text><text x="1549" y="671" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+    <rect x="856" y="678" width="758" height="25" fill="#f5f8fc"/><text x="866" y="696" fill="#253951">deleted_at</text><text x="1549" y="696" fill="#50647b" text-anchor="end">timestamp with time zone</text>
+  </g>
+  <rect x="866" y="731" width="736" height="86" rx="8" fill="#eef4fa"/>
+  <text x="882" y="759" fill="#39516d" font-family="Arial, sans-serif" font-size="14" font-weight="700">Trigger evidence</text>
+  <text x="882" y="783" fill="#39516d" font-family="Menlo, monospace" font-size="12">trg_comm_calc_record_reject_locked_update · BEFORE UPDATE</text>
+  <text x="882" y="804" fill="#39516d" font-family="Menlo, monospace" font-size="12">trg_comm_statement_reject_locked_update · BEFORE UPDATE</text>
+  <rect x="866" y="837" width="736" height="78" rx="8" fill="#e8f6ef"/>
+  <text x="882" y="866" fill="#17603f" font-family="Arial, sans-serif" font-size="14" font-weight="700">Seven monetary columns confirmed as BIGINT</text>
+  <text x="882" y="890" fill="#17603f" font-family="Menlo, monospace" font-size="12">4 calculation-record amounts + 3 monthly-statement amounts</text>
+  <text x="42" y="1127" fill="#677b92" font-family="Arial, sans-serif" font-size="13">Evidence summary from read-only information_schema / pg_indexes queries. Test database contains synthetic fixtures only; no production data.</text>
+</svg>
